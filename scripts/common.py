@@ -11,7 +11,10 @@ import seaborn as sns  # Draw the original statistical plots.
 ROOT = (
     Path(__file__).resolve().parents[1]
 )  # Make every script independent of the current directory.
-DATA = ROOT / "data"  # Locate only the bundled figure inputs.
+DATA = ROOT / "data"  # Resolve bundled and locally supplied figure inputs.
+INCLUDE_PRIVATE = (
+    os.environ.get("BRIDGE_SP_INCLUDE_PRIVATE") == "1"
+)  # Select local spinal-cord inputs.
 FIGURES = ROOT / "figures"  # Keep generated figures out of the source data tree.
 SAVE_DPI = int(os.environ.get("FIGURE_DPI", "300"))  # Set raster resolution inside SVG outputs.
 mpl.rcParams["svg.fonttype"] = "none"  # Retain editable text instead of outlined glyphs.

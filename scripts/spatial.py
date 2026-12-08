@@ -1,5 +1,6 @@
 from common import (
     DATA,
+    INCLUDE_PRIVATE,
     SAVE_DPI,
     np,
     output_dir,
@@ -19,6 +20,26 @@ SPATIAL_SETTINGS = {
         "markers": ["CD20", "Vimentin", "CD31", "HLA-DR"],
     },
 }
+LAYOUTS = [
+    ["challenge_train_to_challenge_test"],
+    ["xenium"],
+]  # Group the public spatial panels by experiment.
+if INCLUDE_PRIVATE:  # Add the combined cross-tissue panel with local private inputs.
+    SPATIAL_SETTINGS.update(
+        {
+            "188374_to_challenge_test": {
+                "label": "Spinal Cord -> Challenge Test",
+                "markers": ["OLIG2"],
+            },
+            "challenge_train_to_188374": {
+                "label": "Challenge Train -> Spinal Cord",
+                "markers": ["CD45"],
+            },
+        }
+    )  # Restore the two Main Fig. 3d marker settings.
+    LAYOUTS.insert(
+        0, ["challenge_train_to_188374", "188374_to_challenge_test"]
+    )  # Keep the original cross-tissue row order.
 
 
 PROTEIN_TO_GENE = {
@@ -33,9 +54,9 @@ PROTEIN_TO_GENE = {
 }
 
 
-FOCUSED_DIR = output_dir("spatial")  # Save the two spatial layouts with bundled inputs.
+FOCUSED_DIR = output_dir("spatial")  # Save the selected spatial layouts.
 spatial_data = {}  # Collect bundled marker arrays in publication order.
-for setting in SPATIAL_SETTINGS:  # Load the Challenge and Xenium marker arrays.
+for setting in SPATIAL_SETTINGS:  # Load the selected experiment arrays.
     with np.load(
         DATA / "spatial" / f"{setting}.npz"
     ) as bundle:  # Read the lossless numeric arrays.
@@ -50,10 +71,7 @@ for setting in SPATIAL_SETTINGS:  # Load the Challenge and Xenium marker arrays.
     )  # Restore marker-selection row labels.
 
 
-for settings in [
-    ["challenge_train_to_challenge_test"],
-    ["xenium"],
-]:  # 分别绘制 Challenge marker 图和 Xenium 图。
+for settings in LAYOUTS:  # Draw each selected spatial layout independently.
     xenium = settings == ["xenium"]  # 区分 Xenium 四列布局与泛化图五列布局。
     column_titles = (["RNA"] if not xenium else []) + [
         "GT protein",
@@ -111,7 +129,8 @@ for settings in [
                 rasterized=True,
             )  # 按原始坐标逐点绘制表达值；散点图层在 SVG 导出时栅格化。
             ax.set_aspect("equal")  # 保持空间坐标的横纵比例。
-            ax.invert_yaxis()  # Challenge 和 Xenium 的 array_row 向下递增。
+            if not setting.endswith("_to_188374"):  # Spinal-cord coordinates increase upward.
+                ax.invert_yaxis()  # Challenge and Xenium coordinates increase downward.
             if setting.endswith("_to_challenge_test"):
                 ax.invert_xaxis()  # Challenge 的 array_col 从右向左递增。
             ax.margins(0)  # 将坐标范围贴合空间位置的边界。
@@ -182,8 +201,10 @@ for settings in [
         "Quantile-transformed value", fontsize=9 if xenium else 7, labelpad=3 if xenium else 5
     )  # 标注颜色对应的数值。
     colorbar.outline.set_linewidth(0.7)  # 设置色条边框宽度。
-    output_path = (
-        FOCUSED_DIR / f"focused_spatial_heatmap_{plot_rows[0][0]}.svg"
+    output_path = FOCUSED_DIR / (
+        "focused_spatial_heatmap_spinal_cord_challenge_two_settings.svg"
+        if len(settings) == 2
+        else f"focused_spatial_heatmap_{plot_rows[0][0]}.svg"
     )  # 确定空间图的输出路径。
     fig.savefig(output_path, format="svg", dpi=SAVE_DPI, facecolor="white")  # 保存 SVG。
     plt.close(fig)  # 释放当前 Figure。

@@ -1,5 +1,6 @@
 from common import (
     DATA,
+    INCLUDE_PRIVATE,
     Path,
     mpl,
     np,
@@ -305,5 +306,15 @@ DATASETS = [
     },
     {"slug": "xenium", "name": "Xenium", "spot_size": 1.0, "output": "xenium_spatial_qc_on_he.svg"},
 ]  # Keep only displayed dataset configuration.
+if INCLUDE_PRIVATE:  # Add the spinal-cord overview from local image and observation arrays.
+    DATASETS.insert(
+        2,
+        {
+            "slug": "spinal_cord",
+            "name": "188374 (26 um)",
+            "spot_size": 4.0,
+            "output": "glioma_sp_188374_26um_spatial_qc_on_he.svg",
+        },
+    )  # Preserve the original dataset order and plotting parameters.
 for config in DATASETS:  # Render one overview per dataset.
     print(plot_dataset(config))  # Report the generated SVG path.

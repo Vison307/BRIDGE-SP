@@ -25,8 +25,13 @@ parser = argparse.ArgumentParser(
 parser.add_argument(
     "groups", nargs="*", help="Optional groups: " + ", ".join(GROUPS)
 )  # Run every group when none is specified.
+parser.add_argument(
+    "--include-private",
+    action="store_true",
+    help="Also render panels requiring local private data.",
+)  # Explicitly select the additional spinal-cord panels.
 args = parser.parse_args()  # Read the selected groups.
-selected = args.groups or GROUPS  # Default to the complete figure set.
+selected = args.groups or GROUPS  # Default to every figure group.
 environment = os.environ.copy()  # Preserve the user's Python environment.
 environment.update(
     {
@@ -34,6 +39,7 @@ environment.update(
         "OPENBLAS_NUM_THREADS": "1",
         "OMP_NUM_THREADS": "1",
         "MKL_NUM_THREADS": "1",
+        "BRIDGE_SP_INCLUDE_PRIVATE": "1" if args.include_private else "0",
     }
 )  # Avoid display and oversized thread-pool requirements.
 environment.setdefault(

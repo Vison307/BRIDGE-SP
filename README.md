@@ -1,15 +1,15 @@
 # BRIDGE-SP Manuscript Figures
 
-Figure-ready data and plotting code for 55 BRIDGE-SP manuscript figure outputs.
+Plotting code for 59 BRIDGE-SP manuscript figure outputs, with public data for 55.
 This is a standalone figure-reproduction package, not the training repository.
-All inputs for the included outputs are local; no HPC connection, model
-checkpoint, GPU, or original project directory is needed.
+The default run uses bundled inputs; no HPC connection, model checkpoint, GPU,
+or original project directory is needed.
 
 The manuscript has not yet undergone peer review. Private spinal-cord H&E
 images, observation-level abundance values, and spatial arrays are not
 distributed. Protein-level summary metrics, aggregate statistics, and
 cross-tissue evaluation results are included. Main Fig. 3d and Supp Fig. 5a-b
-cannot be regenerated from this public package because their inputs are withheld.
+retain their plotting code and input paths, but their data files are not bundled.
 
 ## Run
 
@@ -33,6 +33,33 @@ To redraw selected groups:
 python reproduce_figures.py leaderboard tls tls_spatial tls_lopo
 ```
 
+## Private Inputs
+
+The following local paths are retained for Main Fig. 3d and Supp Fig. 5a-b.
+All four files and generated figures are excluded by `.gitignore`.
+
+| Local Input Path | Paper Panel |
+| --- | --- |
+| `data/spatial/challenge_train_to_188374.npz` | Main 3d |
+| `data/spatial/188374_to_challenge_test.npz` | Main 3d |
+| `data/overview/spinal_cord.npz` | Supp 5a |
+| `data/abundance/spinal_cord.npz` | Supp 5a-b |
+
+With these files available locally, include the private panels explicitly:
+
+```bash
+python reproduce_figures.py --include-private
+BRIDGE_SP_INCLUDE_PRIVATE=1 python -m unittest discover -s tests -v
+```
+
+This renders all 59 outputs. To rerun only the three affected groups, use
+`python reproduce_figures.py spatial abundance overview --include-private`.
+The default command renders only the 55 public-data outputs, even when private
+files are present. Selecting private panels requires all four files; the scripts
+read the listed paths directly and do not download or replace missing data.
+
+## Export Settings
+
 Benchmark and marker-spatial plots default to 300 dpi for raster layers embedded
 inside SVG. The original 1200 dpi export setting can be selected with
 `FIGURE_DPI=1200 python reproduce_figures.py benchmark spatial`.
@@ -45,15 +72,16 @@ depend on this setting.
 input files. Its `svg_text_sha256` column records the complete ordered text of
 the original source SVG, including statistical annotations. Supplementary
 figures are called "Extended Data Figures" in the paper PDF; the manifest uses
-`Supp Fig.` for the same numbering.
+`Supp Fig.` for the same numbering. The `access` column marks the four outputs
+that require private input files; all other rows use bundled public data.
 
 | Group | Paper Panels |
 | --- | --- |
 | `leaderboard` | Main 2b; Supp 1c |
 | `benchmark` | Main 1d-e, 2d-e, 3b-c, 4b-d; Supp 3, 5c-e, 6b-d, 7, 8a |
-| `spatial` | Main 4e; Supp 4 |
-| `abundance` | Supp 1b, 6a |
-| `overview` | Supp 1a; image components of Main 4a |
+| `spatial` | Main 3d (private inputs), 4e; Supp 4 |
+| `abundance` | Supp 1b, 5b (private inputs), 6a |
+| `overview` | Supp 1a, 5a (private inputs); image components of Main 4a |
 | `spatch` | Supp 8b-c |
 | `cosmx` | Main 4g-h |
 | `spatialglue` | Main 5b-d |
@@ -62,8 +90,8 @@ figures are called "Extended Data Figures" in the paper PDF; the manifest uses
 Excluded schematic panels are Main 1a-c, 2a/c, 3a, 4f, 5a, 6a, and Supp 2.
 Main 4a includes the tissue and molecular image components, not the assembled
 workflow layout. Final page assembly and manually added region boxes in Main
-3d, Main 4e, and Supp 4 are also excluded. The underlying plots for Main 4e
-and Supp 4 are included; Main 3d is withheld entirely. Main 5d retains its
+3d, Main 4e, and Supp 4 are also excluded. The underlying plots for these panels
+are implemented; Main 3d requires local private inputs. Main 5d retains its
 scripted ROI layout, and Main 6c retains the registered TLS reference boundaries.
 
 ## Data And Provenance
@@ -117,15 +145,17 @@ notebook outputs, and source-repository Git history are not included.
 ## Verification
 
 Run the complete rendering command before running the tests. The eight tests
-check panel coverage, all 30 input files, the exact set of 55 SVGs, original SVG
+check panel coverage, all 30 bundled input files, the 55 public-data SVGs, original SVG
 text fingerprints, recomputed benchmark summaries, manuscript sample sizes,
-14-patient TLS means and paired tests, plotting-code structure, and exclusion
-of private observation arrays. No original project files are needed.
+14-patient TLS means and paired tests, plotting-code structure, and the private
+input paths and ignore rules. Full local verification additionally checks the
+four private inputs and four corresponding outputs, including 49,273 spinal-cord
+observations. The public-data tests do not need private input files.
 
-The restricted-data-free batch was executed on 2026-12-08. All 55 outputs
-rendered successfully and their labels and statistical annotations matched the
-original source SVGs. The retained benchmark tables are unchanged, including
-the spinal-cord and cross-tissue summary results. For the figure-recovered
+Both rendering modes were executed on 2026-12-08. All 55 public-data outputs
+and the four additional private-data outputs matched the original source SVGs
+in structure after excluding generation metadata. The retained benchmark tables
+are unchanged, including the spinal-cord and cross-tissue summary results. For the figure-recovered
 CosMx data, patient points and confidence intervals agree with the original
 source SVGs within 0.000002 pt after aligning chart origins.
 
@@ -143,8 +173,9 @@ All bundled files are below 25 MiB, so they fit within GitHub's
 without Git LFS. Remote commits and pushes are separate from figure generation.
 
 This release starts from a new root commit containing only the sanitized
-package. No previous commits, notebooks, notebook outputs, private spatial
+package, with later commits retaining private-panel code and paths only.
+No previous source-repository commits, notebooks, notebook outputs, private spatial
 arrays, or private H&E images are included in its history. The complete local
 research project remains unchanged. Publishing to an existing repository
-requires a coordinated replacement of its old history, not a merge with the
-previous branch.
+was completed by replacing its old history. Keep future commits on this
+sanitized branch; do not merge the previous research-repository history.

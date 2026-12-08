@@ -4,6 +4,7 @@ import ast  # Inspect the plotting code independently of execution.
 import csv  # Read the authoritative figure manifest.
 import hashlib  # Compare text annotations to the original saved SVGs.
 import json  # Serialize ordered SVG labels consistently.
+import os  # Select verification with locally supplied private data.
 from pathlib import Path  # Resolve the release independently of the working directory.
 import unittest  # Keep verification separate from the plotting entry points.
 from xml.etree import ElementTree as ET  # Parse generated SVG documents.
@@ -16,6 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]  # Locate the scripts, inputs, and re
 SVG = "{http://www.w3.org/2000/svg}"  # Select SVG elements without relying on namespace prefixes.
 with (ROOT / "figure_manifest.csv").open(newline="") as handle:  # Load panel-level expectations.
     MANIFEST = list(csv.DictReader(handle))  # Reuse the same map across tests.
+INCLUDE_PRIVATE = os.environ.get("BRIDGE_SP_INCLUDE_PRIVATE") == "1"  # Match the rendering mode.
+SELECTED = [
+    row for row in MANIFEST if INCLUDE_PRIVATE or row["access"] == "public"
+]  # Verify the panels requested for this run.
+PRIVATE_DATA = {
+    ROOT / name for row in MANIFEST if row["access"] == "private" for name in row["data"].split(";")
+}  # Keep the external input paths separate from the distributed files.
 
 
 class FigureTests(unittest.TestCase):
@@ -23,8 +31,8 @@ class FigureTests(unittest.TestCase):
 
     def test_panel_coverage(self):
         """Verify every in-scope panel is mapped, excluding documented schematics."""
-        main = {1: "de", 2: "bde", 3: "bc", 4: "abcdegh", 5: "bcd", 6: "bcde"}
-        supp = {1: "abc", 3: "abcd", 4: "", 5: "cde", 6: "abcd", 7: "abcdefg", 8: "abc"}
+        main = {1: "de", 2: "bde", 3: "bcd", 4: "abcdegh", 5: "bcd", 6: "bcde"}
+        supp = {1: "abc", 3: "abcd", 4: "", 5: "abcde", 6: "abcd", 7: "abcdefg", 8: "abc"}
         expected = {
             f"Main Fig. {number}{panel}" for number, panels in main.items() for panel in panels
         }
@@ -37,24 +45,35 @@ class FigureTests(unittest.TestCase):
             row["figure"].split(" (")[0] for row in MANIFEST
         }  # Combine components belonging to the same lettered panel.
         self.assertEqual(actual, expected)
-        self.assertEqual(len(MANIFEST), 55)
+        self.assertEqual(len(MANIFEST), 59)
+        self.assertEqual(len(SELECTED), 59 if INCLUDE_PRIVATE else 55)
 
     def test_data_inventory(self):
-        """Verify the manifest uses every local input and NPZ arrays need no pickle."""
-        used = {ROOT / name for row in MANIFEST for name in row["data"].split(";")}
+        """Verify required inputs, the public inventory, and numeric NPZ storage."""
+        used = {ROOT / name for row in SELECTED for name in row["data"].split(";")}
+        public = {
+            ROOT / name
+            for row in MANIFEST
+            if row["access"] == "public"
+            for name in row["data"].split(";")
+        }  # Identify the data files distributed with the repository.
         bundled = {path for path in (ROOT / "data").rglob("*") if path.is_file()}
-        self.assertEqual(used, bundled)
-        self.assertEqual(len(bundled), 30)
-        for path in (ROOT / "data").rglob("*.npz"):
+        self.assertTrue(used <= bundled)
+        self.assertEqual(bundled - PRIVATE_DATA, public)
+        self.assertEqual(len(public), 30)
+        for path in sorted(path for path in used if path.suffix == ".npz"):
             with self.subTest(file=path.name), np.load(path) as bundle:
                 for name in bundle.files:
                     self.assertFalse(bundle[name].dtype.hasobject)
 
     def test_all_rendered_svg_annotations(self):
-        """Verify all 55 outputs and their complete original label/statistic text."""
-        expected = {ROOT / row["output"] for row in MANIFEST}
-        self.assertEqual(set((ROOT / "figures").rglob("*.svg")), expected)
-        for row in MANIFEST:
+        """Verify selected outputs and their complete original label/statistic text."""
+        expected = {ROOT / row["output"] for row in SELECTED}
+        all_outputs = {ROOT / row["output"] for row in MANIFEST}
+        rendered = set((ROOT / "figures").rglob("*.svg"))
+        self.assertTrue(expected <= rendered)
+        self.assertTrue(rendered <= all_outputs)
+        for row in SELECTED:
             with self.subTest(panel=row["figure"], output=row["output"]):
                 svg = ET.parse(ROOT / row["output"]).getroot()
                 self.assertEqual(svg.tag, SVG + "svg")
@@ -90,6 +109,8 @@ class FigureTests(unittest.TestCase):
             "challenge_test": 84386,
             "xenium": 465534,
         }
+        if INCLUDE_PRIVATE:  # Check the original private sample size in the full local run.
+            counts["spinal_cord"] = 49273
         for dataset, count in counts.items():
             with self.subTest(dataset=dataset), np.load(
                 ROOT / "data/abundance" / f"{dataset}.npz"
@@ -153,19 +174,39 @@ class FigureTests(unittest.TestCase):
                     if isinstance(node, ast.FunctionDef):
                         self.assertIsNotNone(ast.get_docstring(node))
 
-    def test_restricted_observations_absent(self):
-        """Exclude private spatial images and observations while retaining summary metrics."""
-        for folder in ["overview", "abundance", "spatial"]:
-            for path in (ROOT / "data" / folder).glob("*.npz"):
-                with self.subTest(file=path.name), np.load(path) as bundle:
-                    self.assertNotIn("spinal", path.name.lower())
-                    self.assertNotIn("188374", path.name)
-                    for key in bundle.files:
-                        self.assertNotIn(49273, bundle[key].shape)
-        self.assertFalse((ROOT / "data/overview/spinal_cord.npz").exists())
-        self.assertFalse((ROOT / "data/abundance/spinal_cord.npz").exists())
-        self.assertFalse((ROOT / "data/spatial/challenge_train_to_188374.npz").exists())
-        self.assertFalse((ROOT / "data/spatial/188374_to_challenge_test.npz").exists())
+    def test_private_data_configuration(self):
+        """Keep private inputs explicitly marked and ignored while retaining summaries."""
+        private_names = {str(path.relative_to(ROOT)) for path in PRIVATE_DATA}
+        self.assertEqual(
+            private_names,
+            {
+                "data/overview/spinal_cord.npz",
+                "data/abundance/spinal_cord.npz",
+                "data/spatial/challenge_train_to_188374.npz",
+                "data/spatial/188374_to_challenge_test.npz",
+            },
+        )
+        self.assertTrue(private_names <= set((ROOT / ".gitignore").read_text().splitlines()))
+        private_rows = [row for row in MANIFEST if row["access"] == "private"]
+        self.assertEqual(len(private_rows), 4)
+        self.assertEqual(
+            {row["figure"].split(" (")[0] for row in private_rows},
+            {"Main Fig. 3d", "Supp Fig. 5a", "Supp Fig. 5b"},
+        )
+        public_arrays = {
+            ROOT / name
+            for row in MANIFEST
+            if row["access"] == "public"
+            for name in row["data"].split(";")
+            if name.endswith(".npz")
+        }  # Inspect only arrays that belong to the public package.
+        self.assertFalse(public_arrays & PRIVATE_DATA)
+        for path in sorted(public_arrays):
+            with self.subTest(file=path.name), np.load(path) as bundle:
+                self.assertNotIn("spinal", path.name.lower())
+                self.assertNotIn("188374", path.name)
+                for key in bundle.files:
+                    self.assertNotIn(49273, bundle[key].shape)
         metrics = pd.read_csv(ROOT / "data/benchmark/protein_metrics.csv")
         self.assertIn(
             "188374", metrics["experiment"].unique()

@@ -1,10 +1,20 @@
-from common import DATA, np, output_dir, pd, plt, sns  # Read distributions and draw violin plots.
+from common import (
+    DATA,
+    INCLUDE_PRIVATE,
+    np,
+    output_dir,
+    pd,
+    plt,
+    sns,
+)  # Draw selected distributions.
 
 DATASET_SLUGS = {
     "Challenge Train": "challenge_train",
     "Challenge Test": "challenge_test",
     "Xenium": "xenium",
 }
+if INCLUDE_PRIVATE:  # Add the locally available spinal-cord distributions.
+    DATASET_SLUGS["Spinal Cord"] = "spinal_cord"  # Resolve data/abundance/spinal_cord.npz.
 
 
 MODALITY_COLORS = {"RNA Expression": "#80b1d3", "Protein Abundance": "#fb8072"}
@@ -13,7 +23,7 @@ MODALITY_COLORS = {"RNA Expression": "#80b1d3", "Protein Abundance": "#fb8072"}
 MODALITY_SLUGS = {"RNA Expression": "rna_expression", "Protein Abundance": "protein_abundance"}
 
 
-OUTPUT_DIR = output_dir("abundance")  # Save six independent supplementary panels.
+OUTPUT_DIR = output_dir("abundance")  # Save the selected supplementary panels.
 abundance_by_dataset = {}  # Preserve the source dataset order.
 for label, slug in DATASET_SLUGS.items():  # Read the two plotted distributions per dataset.
     with np.load(
@@ -97,7 +107,7 @@ sns.set_theme(
     context="paper",
     rc={"font.family": "Arial", "font.sans-serif": ["Arial"], "axes.linewidth": 0.8},
 )
-# Collect the six output paths for a compact completion report.
+# Collect the output paths for a compact completion report.
 figure_paths = []
 
 # Create an independent figure for every dataset and every modality.
@@ -122,7 +132,7 @@ for dataset_name, abundance_df in abundance_by_dataset.items():
         # Record its path for the final report.
         figure_paths.append(figure_path)
 
-# Print all six independent figure paths after successful rendering.
+# Print the independent figure paths after successful rendering.
 for figure_path in figure_paths:
     # Emit one saved SVG path per line.
     print(figure_path)
