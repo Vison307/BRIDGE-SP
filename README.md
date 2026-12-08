@@ -129,7 +129,7 @@ scripted ROI layout, and Main 6c retains the registered TLS reference boundaries
 
 Plotting bodies were extracted from the existing notebooks under
 `result_evaluation/`, `result_evaluation/DATA_DIRECTORY/`,
-`SpatialGlue_tutorials/docs/source/`, `TLS/`, and `TLS/NSCLC/`.
+`SpatialGlue_tutorials/docs/source/`, `CellClassification/`, and `CellClassification/NSCLC/`.
 Raw-data loading was replaced with the bundled figure tables and arrays;
 notebook previews and duplicate table exports were removed.
 
