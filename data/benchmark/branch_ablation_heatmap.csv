@@ -1,0 +1,55 @@
+﻿experiment,metric,method_dir,branch_label,reference_method_dir,statistic,delta,p_value,plot_row,plot_column,data_type
+188374,SCC,ours-no_he_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Morphology
+(H&E)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,median,0.0680823974730298,1.1368683772161603e-13,0,0,summary
+188374,SCC,ours-no_lstm_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Quantitative RNA
+(LSTM)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,median,-0.010569660021044314,7.476580776710762e-08,1,0,summary
+188374,SCC,ours-no_sc_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Foundation model
+(scConcept)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,median,-0.0005318870551824229,0.34502023502784596,2,0,summary
+188374,PCC,ours-no_he_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Morphology
+(H&E)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,median,0.07691953989646383,1.1368683772161603e-13,0,1,summary
+188374,PCC,ours-no_lstm_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Quantitative RNA
+(LSTM)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,median,-0.007327323401694896,4.794684400621918e-06,1,1,summary
+188374,PCC,ours-no_sc_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Foundation model
+(scConcept)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,median,-0.0014538304982538164,0.12867871779201323,2,1,summary
+188374,Moran_BV,ours-no_he_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Morphology
+(H&E)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,median,0.050548812049585834,1.1368683772161603e-13,0,2,summary
+188374,Moran_BV,ours-no_lstm_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Quantitative RNA
+(LSTM)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,median,-0.0022932822349905346,0.019470065238010648,1,2,summary
+188374,Moran_BV,ours-no_sc_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Foundation model
+(scConcept)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,median,-0.0024806301287489396,0.012552810050578955,2,2,summary
+188374_to_challenge_train,SCC,ours-no_he_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Morphology
+(H&E)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.00516237892168675,0.8045195480451954,0,3,summary
+188374_to_challenge_train,SCC,ours-no_lstm_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Quantitative RNA
+(LSTM)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.06860584952392845,0.0030996900309969004,1,3,summary
+188374_to_challenge_train,SCC,ours-no_sc_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Foundation model
+(scConcept)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.018500467963758926,0.22597740225977403,2,3,summary
+188374_to_challenge_train,PCC,ours-no_he_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Morphology
+(H&E)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,-0.0019285436955870372,0.9037096290370963,0,4,summary
+188374_to_challenge_train,PCC,ours-no_lstm_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Quantitative RNA
+(LSTM)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.07684698531095108,0.0005999400059994001,1,4,summary
+188374_to_challenge_train,PCC,ours-no_sc_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Foundation model
+(scConcept)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.016460921934783074,0.24237576242375763,2,4,summary
+188374_to_challenge_train,Moran_BV,ours-no_he_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Morphology
+(H&E)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,-0.0001942979297425429,0.9909009099090091,0,5,summary
+188374_to_challenge_train,Moran_BV,ours-no_lstm_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Quantitative RNA
+(LSTM)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.07549929604364056,0.0004999500049995,1,5,summary
+188374_to_challenge_train,Moran_BV,ours-no_sc_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Foundation model
+(scConcept)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.011618748130093226,0.40745925407459255,2,5,summary
+188374_to_challenge_test,SCC,ours-no_he_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Morphology
+(H&E)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.06108152318300647,0.00029997000299970003,0,6,summary
+188374_to_challenge_test,SCC,ours-no_lstm_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Quantitative RNA
+(LSTM)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,-0.018650170736655203,0.29047095290470953,1,6,summary
+188374_to_challenge_test,SCC,ours-no_sc_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Foundation model
+(scConcept)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.05733120722147389,0.0047995200479952005,2,6,summary
+188374_to_challenge_test,PCC,ours-no_he_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Morphology
+(H&E)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.04688220960783879,0.00029997000299970003,0,7,summary
+188374_to_challenge_test,PCC,ours-no_lstm_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Quantitative RNA
+(LSTM)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,-0.01335054112436207,0.6564343565643436,1,7,summary
+188374_to_challenge_test,PCC,ours-no_sc_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Foundation model
+(scConcept)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.05342150889051772,0.0122987701229877,2,7,summary
+188374_to_challenge_test,Moran_BV,ours-no_he_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Morphology
+(H&E)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.04887662940224824,0.0004999500049995,0,8,summary
+188374_to_challenge_test,Moran_BV,ours-no_lstm_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Quantitative RNA
+(LSTM)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,-0.01639795871856975,0.5788421157884212,1,8,summary
+188374_to_challenge_test,Moran_BV,ours-no_sc_no_he_prompt_in_sc_he_projection_neck_spatial_bias,"Foundation model
+(scConcept)",ours-no_he_prompt_in_sc_he_projection_neck_spatial_bias,top10_mean,0.05107015575063134,0.013398660133986601,2,8,summary

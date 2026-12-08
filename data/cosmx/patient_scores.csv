@@ -1,0 +1,17 @@
+held_out_patient,auroc,auprc,protein_source,task
+UM02,0.7578036184,0.4958034070,Predicted protein,4-state
+UM04,0.7273794901,0.4471201245,Predicted protein,4-state
+UM06-P,0.6972198637,0.4270308153,Predicted protein,4-state
+UM07-R,0.5970656344,0.2937622768,Predicted protein,4-state
+UM02,0.5673802068,0.3022247509,Adjacent-section true protein,4-state
+UM04,0.5369867740,0.2773392129,Adjacent-section true protein,4-state
+UM06-P,0.5559491494,0.2883990789,Adjacent-section true protein,4-state
+UM07-R,0.5811356180,0.2925372956,Adjacent-section true protein,4-state
+UM02,0.6742015184,0.7316002047,Predicted protein,Clustered vs dispersed (all)
+UM04,0.6400349373,0.5571269549,Predicted protein,Clustered vs dispersed (all)
+UM06-P,0.6661449541,0.5338075146,Predicted protein,Clustered vs dispersed (all)
+UM07-R,0.4478206955,0.3540752506,Predicted protein,Clustered vs dispersed (all)
+UM02,0.5087588262,0.6228495865,Adjacent-section true protein,Clustered vs dispersed (all)
+UM04,0.4842713200,0.4309778112,Adjacent-section true protein,Clustered vs dispersed (all)
+UM06-P,0.5291264077,0.4093888868,Adjacent-section true protein,Clustered vs dispersed (all)
+UM07-R,0.5411941876,0.4288984712,Adjacent-section true protein,Clustered vs dispersed (all)

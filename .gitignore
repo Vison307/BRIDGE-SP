@@ -1,0 +1,10 @@
+figures/
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+data/overview/spinal_cord.npz
+data/abundance/spinal_cord.npz
+data/spatial/challenge_train_to_188374.npz
+data/spatial/188374_to_challenge_test.npz
