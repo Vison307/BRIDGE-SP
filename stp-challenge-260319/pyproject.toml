@@ -1,0 +1,50 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = [ "hatchling" ]
+
+[project]
+name = "scConcept"
+version = "0.0.1"
+description = "code for scConcept"
+readme = "README.md"
+license = { file = "LICENSE" }
+maintainers = [
+  { name = "Mojtaba Bahrami", email = "bahrami.mojtaba.93@gmail.com" },
+]
+authors = [
+  { name = "Mojtaba Bahrami" },
+]
+requires-python = ">=3.10"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "anndata",
+  "session-info2",
+  "numpy",
+  "pandas",
+  "torch==2.6.0",
+  "torchvision",
+  "lightning",
+  "scanpy>=1.10.0",
+  "hydra-core",
+  "wandb==0.20",
+  "torchmetrics",
+  "h5py",
+  "tqdm",
+  "einops",
+  "ninja",
+  "lamindb==1.6.2",
+  "huggingface-hub==0.36.0",
+]
+# https://docs.pypi.org/project_metadata/#project-urls
+urls.Documentation = "https://scConcept.readthedocs.io/"
+urls.Homepage = "https://github.com/theislab/scConcept"
+urls.Source = "https://github.com/theislab/scConcept"
+
+[tool.hatch.build.targets.wheel]
+packages = [ "src/concept" ]

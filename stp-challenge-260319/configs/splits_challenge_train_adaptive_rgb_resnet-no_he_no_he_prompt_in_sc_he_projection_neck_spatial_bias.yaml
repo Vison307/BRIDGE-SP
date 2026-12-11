@@ -1,0 +1,110 @@
+# Adaptive neighborhood RGB-ResNet configuration without HE branch,
+# without HE prompt injection into scConcept, and with spatial-only sc attention bias (challenge_train).
+
+train_h5ad_path: ./data/splits_challenge_train/train_split1.h5ad
+val_h5ad_path: null
+test_h5ad_path: ./data/splits_challenge_train/test_split1.h5ad
+
+# Single RGB patch directory, files named by <spot_name>.png
+rgb_patch_dir: ./data/challenge_train_patches_224
+val_rgb_patch_dir: null
+test_rgb_patch_dir: ./data/challenge_train_patches_224
+output_dir: null
+protein_list: null
+
+model:
+  name: ProteinTripleBranchModuleAdaptiveRGBResNetNoHENoHEPromptInSCHEProjectionNeckSpatialBias
+  protein_dim: 44
+  num_hvg: 4200
+  lr: &lr 1.0e-4
+  weight_decay: 1.0e-2
+  max_steps: 15000
+  base_lr_scale: 0.1
+  aggregation_method: "attention"
+
+  lstm:
+    num_layers: 2
+    dropout: 0.2
+    type: "LSTM"
+    multi_scale_prefixes: [16, 64, 144]
+
+  sc_attention_bias:
+    mode: "dist_only"
+    eps: 1.0e-6
+
+  he_encoder:
+    backbone: null
+    pretrained: null
+
+  he_feature_dim: null
+
+  per_protein_head:
+    hidden_dim: 512
+    dropout: 0.1
+
+  loss:
+    alignment:
+      use: true
+      type: "infonce"
+      weight: 0.1
+      temperature: 0.07
+      proj_dim: 256
+
+dataset:
+  name: "STPTripleBranchDatasetRGBPatch"
+  max_tokens: 1024
+  scconcept_num_neighbors: 8
+  lstm_num_neighbors: 143
+  spatial_coords: ["pxl_row_in_fullres", "pxl_col_in_fullres"]
+  patch_size: 224
+  patch_extensions: [".png", ".jpg", ".jpeg"]
+
+datamodule:
+  name: "STPTripleBranchDataModuleRGBPatchMulti"
+  batch_size: 16
+  num_workers: 10
+  val_ratio: 0.1
+  split_random_seed: 1
+
+scheduler:
+  name: "WarmupCosineAnnealingLR"
+  warmup_steps: 2000
+  max_lr: *lr
+  min_lr: 0.0
+
+callbacks:
+  EMA:
+    enabled: true
+    decay: 0.999
+  ModelCheckpoint:
+    enabled: true
+    monitor: "val/spearman_ema"
+    mode: "max"
+    save_top_k: 1
+  EarlyStopping:
+    enabled: true
+    monitor: "val/spearman_ema"
+    mode: "max"
+    min_delta: 0.0
+    patience: 10
+
+training:
+  devices: 1
+  precision: "bf16-mixed"
+  val_check_interval: 1500
+  accumulate_grad_batches: 8
+  log_every_n_steps: 8
+
+model_name: "Corpus-30M"
+cache_dir: "./cache"
+
+skip_valid_prediction: true
+meta_columns: ["barcode", "pxl_row_in_fullres", "pxl_col_in_fullres"]
+
+wandb:
+  enabled: true
+  project: "stp-challenge"
+  run_name: null
+  tags: []
+
+verbose: true

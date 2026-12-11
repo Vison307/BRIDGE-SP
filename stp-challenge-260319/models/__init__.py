@@ -1,0 +1,30 @@
+"""Models used by the retained RGB-ResNet experiments."""
+
+from models.triple_branch_module_adaptive_rgb_resnet_no_he_no_he_prompt_in_sc_he_projection_neck_spatial_bias import (
+    ProteinTripleBranchModuleAdaptiveRGBResNetNoHENoHEPromptInSCHEProjectionNeckSpatialBias,
+)
+from models.triple_branch_module_adaptive_rgb_resnet_no_he_prompt_in_sc_he_projection_neck import (
+    ProteinTripleBranchModuleAdaptiveRGBResNetNoHEPromptInSCHEProjectionNeck,
+)
+from models.triple_branch_module_adaptive_rgb_resnet_no_he_prompt_in_sc_he_projection_neck_spatial_bias import (
+    ProteinTripleBranchModuleAdaptiveRGBResNetNoHEPromptInSCHEProjectionNeckSpatialBias,
+)
+from models.triple_branch_module_adaptive_rgb_resnet_no_he_prompt_in_sc_he_projection_neck_spatial_bias_lstm import (
+    ProteinTripleBranchModuleAdaptiveRGBResNetNoHEPromptInSCHEProjectionNeckSpatialBiasLSTM,
+)
+# Register the two RNA-branch ablations for configuration-based construction.
+from models.triple_branch_module_adaptive_rgb_resnet_no_lstm_no_he_prompt_in_sc_he_projection_neck_spatial_bias import (
+    ProteinTripleBranchModuleAdaptiveRGBResNetNoLSTMNoHEPromptInSCHEProjectionNeckSpatialBias,
+)
+from models.triple_branch_module_adaptive_rgb_resnet_no_sc_no_he_prompt_in_sc_he_projection_neck_spatial_bias import (
+    ProteinTripleBranchModuleAdaptiveRGBResNetNoSCNoHEPromptInSCHEProjectionNeckSpatialBias,
+)
+
+__all__ = [
+    "ProteinTripleBranchModuleAdaptiveRGBResNetNoHENoHEPromptInSCHEProjectionNeckSpatialBias",
+    "ProteinTripleBranchModuleAdaptiveRGBResNetNoHEPromptInSCHEProjectionNeck",
+    "ProteinTripleBranchModuleAdaptiveRGBResNetNoHEPromptInSCHEProjectionNeckSpatialBias",
+    "ProteinTripleBranchModuleAdaptiveRGBResNetNoHEPromptInSCHEProjectionNeckSpatialBiasLSTM",
+    "ProteinTripleBranchModuleAdaptiveRGBResNetNoLSTMNoHEPromptInSCHEProjectionNeckSpatialBias",
+    "ProteinTripleBranchModuleAdaptiveRGBResNetNoSCNoHEPromptInSCHEProjectionNeckSpatialBias",
+]
